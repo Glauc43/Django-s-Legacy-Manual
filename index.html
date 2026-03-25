@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django's Legacy | RedM Roleplay</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --desert-sand: #d2b48c;
+            --dusty-orange: #a0522d;
+            --burnt-wood: #2b1d0e;
+            --sunset-red: #8b0000;
+            --paper: #f4e4bc;
+        }
+
+        body {
+            background-color: var(--burnt-wood);
+            background-image: url('https://www.transparenttextures.com/patterns/sandpaper.png');
+            color: var(--paper);
+            font-family: 'Special Elite', serif;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+        header {
+            height: 60vh;
+            background: linear-gradient(rgba(43, 29, 14, 0.5), rgba(43, 29, 14, 0.9)), 
+                        url('https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1500&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 8px solid var(--dusty-orange);
+            text-align: center;
+            padding: 20px;
+        }
+
+        .main-logo {
+            width: 320px;
+            max-width: 90%;
+            filter: drop-shadow(0 0 20px rgba(0,0,0,0.8));
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -80px auto 100px;
+            padding: 0 20px;
+        }
+
+        .job-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .job-card {
+            background-color: #1e140a;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-leather.png');
+            border: 2px solid var(--dusty-orange);
+            padding: 25px;
+            transition: 0.4s;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .job-card h2 {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--desert-sand);
+            border-bottom: 1px solid var(--dusty-orange);
+            padding-bottom: 10px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .info-block { margin-bottom: 10px; }
+        .info-block strong {
+            color: var(--dusty-orange);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            display: block;
+        }
+        .info-block p { margin: 5px 0; font-size: 0.9rem; }
+
+        /* --- Estilo del Desplegable --- */
+        .details-btn {
+            background: rgba(160, 82, 45, 0.1);
+            border: 1px solid var(--dusty-orange);
+            color: var(--paper);
+            padding: 10px;
+            cursor: pointer;
+            font-family: 'Special Elite';
+            width: 100%;
+            margin: 10px 0;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .details-btn:hover { background: var(--dusty-orange); }
+
+        .extra-info {
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.4s ease-out;
+            background: rgba(0,0,0,0.4);
+            border-radius: 4px;
+        }
+
+        .extra-info.show {
+            max-height: 500px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--dusty-orange);
+        }
+
+        .special-note {
+            background: rgba(139, 0, 0, 0.3);
+            border: 1px dashed var(--sunset-red);
+            padding: 8px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        .discord-btn {
+            display: block;
+            text-align: center;
+            background: var(--dusty-orange);
+            color: var(--paper);
+            text-decoration: none;
+            padding: 12px;
+            margin-top: auto;
+            font-weight: bold;
+            border: 1px solid var(--desert-sand);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: #000;
+            color: var(--dusty-orange);
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="https://i.ibb.co/ycPvMS55/Ativo-1.png" alt="Logo Django's Legacy" class="main-logo">
+    <p>LEY Y DESIERTO</p>
+</header>
+
+<div class="container">
+    <div class="job-grid" id="jobGrid"></div>
+</div>
+
+<footer>
+    &copy; 2026 Django's Legacy | RedM Roleplay Experience
+</footer>
+
+<script>
+    const jobs = [
+        {
+            title: "Ranchos", icon: "fa-wheat-awn",
+            fun: "Cosecha y cría animales para suministrar a tabernas.",
+            loc: "McFarlands y ubicaciones exclusivas.",
+            req: "Reclutamiento con el Jefe o vía Ticket.",
+            details: "Te encargarás del ciclo completo de producción: desde alimentar al ganado y ordeñar, hasta procesar carnes y mantequilla. Es un trabajo fundamentalmente comercial, donde negociarás precios con los taberneros de la zona.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Tabaquero", icon: "fa-leaf",
+            fun: "Producción artesanal de puros, pipas y cigarrillos.",
+            loc: "Blackwater.",
+            req: "Hablar con el dueño o vía Ticket.",
+            details: "Un oficio de paciencia. Deberás recolectar hojas de tabaco, dejarlas secar y usar troncos para fabricar papel. Tus productos son esenciales para el rol social en los Saloons, permitiendo a los ciudadanos disfrutar de un buen puro.",
+            note: "⚠️ Nota: Trabajo de vocación. Márgenes bajos, enfocado 100% al rol.",
+            link: "https://discord.gg/pmA5hpFH"
+        },
+        {
+            title: "Veterinario", icon: "fa-briefcase-medical",
+            fun: "Cuidado y cura de caballos.",
+            loc: "Blackwater.",
+            req: "Buscar al encargado de la veterinaria.",
+            details: "Tu presencia es vital: los caballos solo pueden ser curados de lesiones críticas si hay un veterinario activo. Diagnosticarás la fatiga animal y fabricarás medicinas específicas para mantener las monturas en su mejor estado.",
+            note: "⚠️ Solo tú puedes reanimar o curar caballos en estado crítico.",
+            link: "https://discord.gg/pmA5hpFH"
+        },
+        {
+            title: "Sheriff", icon: "fa-star",
+            fun: "Control del orden público y detención de delincuentes.",
+            loc: "Comisaría principal: BlackWater.",
+            req: "Entrevista psicológica y hablar con un agente.",
+            details: "Tu día a día consiste en patrullar el pueblo, intervenir en peleas de bar y llevar a cabo investigaciones criminales. Tienes autoridad legal para multar, encarcelar y usar la fuerza si la paz del condado corre peligro.",
+            link: "https://discord.gg/8BWyPmP2vX"
+        },
+        {
+            title: "Cura", icon: "fa-cross",
+            fun: "Guía espiritual, misas, bodas y funerales.",
+            loc: "Iglesias de todas las ciudades.",
+            req: "Hablar con el cura encargado o vía Ticket.",
+            details: "Representas el pilar moral de la comunidad. Realizarás ceremonias oficiales de boda y bautizos, escucharás confesiones (respetando el secreto de confesión) y darás el último adiós a los caídos en funerales solemnes.",
+            link: "https://discord.gg/pmA5hpFH"
+        },
+        {
+            title: "Periodista", icon: "fa-pen-nib",
+            fun: "Investigar y difundir información relevante.",
+            loc: "Blackwater (Oficina local).",
+            req: "Presentarse en la oficina o vía Ticket.",
+            details: "Tu arma es la pluma. Buscarás la noticia allá donde esté, entrevistando a forajidos o alcaldes. Podrás publicar gacetas informativas para que todo el servidor sepa qué ocurre en el condado en tiempo real.",
+            link: "https://discord.gg/pmA5hpFH"
+        },
+        {
+            title: "Domador", icon: "fa-horse",
+            fun: "Domar y entrenar caballos salvajes.",
+            loc: "Establo de facción.",
+            req: "Hablar con el jefe/a para entrar.",
+            details: "Explorarás el mapa en busca de los mejores ejemplares salvajes. Una vez capturados, deberás entrenarlos para mejorar sus estadísticas de velocidad y manejo antes de ponerlos a la venta para otros ciudadanos.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Agricultor", icon: "fa-seedling",
+            fun: "Cultivo y venta masiva de productos agrícolas.",
+            loc: "Ranchos y Macfarlane's.",
+            req: "Hablar con el jefe/a.",
+            details: "Trabajarás la tierra de sol a sol. Tu objetivo es cultivar grandes cantidades de grano, frutas y hortalizas para que las pastelerías y tabernas tengan siempre materia prima para sus recetas.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Tabernero", icon: "fa-beer-mug-empty",
+            fun: "Servir comida y bebida. Gestión de suministros.",
+            loc: "Todos los pueblos.",
+            req: "Hablar con el jefe/a.",
+            details: "Eres el corazón de la vida social. Servirás tragos, prepararás platos calientes y te asegurarás de que tu inventario esté lleno comprando a rancheros y agricultores. Un buen tabernero siempre tiene el mejor chisme del pueblo.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Artesano", icon: "fa-hammer",
+            fun: "Fabricación de muebles, lingotes y casquillos.",
+            loc: "Todos los pueblos.",
+            req: "Hablar con el jefe para ingresar.",
+            details: "Un rol industrial. Transformarás materias primas en objetos de valor: desde casquillos de bala para los armeros hasta lingotes de metal. Eres el primer eslabón de la economía técnica del servidor.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Armero", icon: "fa-gun",
+            fun: "Fabricación de armas y munición.",
+            loc: "Todos los pueblos.",
+            req: "Hablar con el jefe de la armería.",
+            details: "Gestionarás la seguridad de los ciudadanos fabricando armas y balas. Deberás mantener un stock constante en la tienda para que, incluso cuando no estés, los clientes puedan equiparse para su protección.",
+            link: "https://discord.gg/cgdSRG4B"
+        },
+        {
+            title: "Cazarrecompensas", icon: "fa-skull",
+            fun: "Captura de fugitivos NPC y jugadores buscados.",
+            loc: "Blackwater (Al lado de comisaría).",
+            req: "Sin examen previo.",
+            details: "Consultarás los carteles de se busca y saldrás a la caza. Puedes trabajar solo o en grupo, entregando a los delincuentes vivos (para mayor recompensa) o muertos ante las autoridades.",
+            link: "https://discord.gg/T5F3sQZn"
+        },
+        {
+            title: "Médico", icon: "fa-user-nurse",
+            fun: "Fabricación de medicinas y atención de pacientes.",
+            loc: "Clínicas de la ciudad.",
+            req: "Hablar con un doctor disponible.",
+            details: "Tu labor es salvar vidas. Fabricarás vendas y antídotos usando hierbas recolectadas. Atenderás a ciudadanos heridos en tiroteos o accidentes, siendo el único capaz de estabilizar a pacientes en estado crítico.",
+            link: "https://discord.gg/cPeMUNWYa4"
+        },
+        {
+            title: "Alcalde", icon: "fa-building-columns",
+            fun: "Representante máximo y gestión política.",
+            loc: "Ayuntamiento / Elecciones.",
+            req: "Ganar el apoyo popular en elecciones.",
+            details: "Liderarás el destino del pueblo. Propondrás leyes, gestionarás eventos públicos y servirás de enlace entre la ciudadanía y las fuerzas del orden para asegurar el bienestar general.",
+            link: "#"
+        },
+        {
+            title: "Pastelería", icon: "fa-cookie",
+            fun: "Venta de dulces y postres artesanales.",
+            loc: "Cualquier ciudad principal.",
+            req: "Unirse a negocio o abrir ticket.",
+            details: "Dulcificarás la vida en el desierto. Utilizarás harina, huevos y azúcar para crear postres que no solo sacian el hambre, sino que ofrecen beneficios especiales de energía a quienes los consumen.",
+            link: "https://discord.gg/K5CkcWa6Xw"
+        }
+    ];
+
+    const grid = document.getElementById('jobGrid');
+    jobs.forEach((job, index) => {
+        const card = document.createElement('div');
+        card.className = 'job-card';
+        card.innerHTML = `
+            <h2><i class="fas ${job.icon}"></i> ${job.title}</h2>
+            <div class="info-block"><strong>📌 Función Principal</strong><p>${job.fun}</p></div>
+            <div class="info-block"><strong>📍 Ubicación</strong><p>${job.loc}</p></div>
+            
+            <button class="details-btn" onclick="toggleDetails(${index})">
+                <i class="fas fa-search-plus"></i> VER DINÁMICA DE TRABAJO
+            </button>
+
+            <div class="extra-info" id="info-${index}">
+                <div class="info-block"><strong>📋 Acceso</strong><p>${job.req}</p></div>
+                <div class="info-block"><strong>📖 ¿Cómo es el trabajo?</strong><p>${job.details}</p></div>
+                ${job.note ? `<div class="special-note">${job.note}</div>` : ''}
+            </div>
+
+            <a href="${job.link}" class="discord-btn" target="_blank"><i class="fab fa-discord"></i> UNIRSE AL DISCORD</a>
+        `;
+        grid.appendChild(card);
+    });
+
+    function toggleDetails(id) {
+        const el = document.getElementById(`info-${id}`);
+        el.classList.toggle('show');
+        const btn = el.previousElementSibling;
+        const icon = btn.querySelector('i');
+        icon.classList.toggle('fa-search-plus');
+        icon.classList.toggle('fa-minus-circle');
+    }
+</script>
+
+</body>
+</html>
